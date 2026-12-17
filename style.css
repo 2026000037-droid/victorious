@@ -1,0 +1,289 @@
+/* ===== 기본 설정 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 1440px;              /* 데스크탑 기준 고정 너비 */
+    margin: 0 auto;
+    font-family: "Malgun Gothic", sans-serif;
+    background-color: white;
+    color: #111;
+}
+
+img {
+    display: block;
+}
+
+/* ===== 1. 헤더 ===== */
+header {
+    height: 150px;
+    background-color: #12a05a;
+    color: white;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 56px;
+    line-height: 1.05;
+}
+
+header p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* ===== 2. 인물 사진 + 명언 ===== */
+.intro {
+    position: relative;         /* 안쪽 초록 박스 위치의 기준 */
+    height: 620px;
+    display: flex;
+    overflow: hidden;           /* 사진이 영역 밖에서 올라올 때 잘라서 숨김 */
+}
+
+.intro img {
+    width: 580px;
+    height: 620px;
+    object-fit: cover;
+    transform: translateY(100%);         /* 처음에는 아래에 숨어 있음 */
+    opacity: 0;
+    transition: transform 1.2s ease-out, opacity 1.2s ease-out;
+}
+
+/* 화면에 보일 때 자바스크립트가 slide 클래스를 붙여서 올라오게 함 */
+.intro img.slide {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.quote {
+    padding: 50px 60px;
+    font-size: 36px;
+    line-height: 1.4;
+    font-weight: bold;
+}
+
+.green-box {
+    position: absolute;
+    left: 580px;
+    right: 0;
+    bottom: 0;                  /* 인물 사진 맨 아래와 딱 맞춤 */
+    padding: 30px 60px;
+    background-color: #12a05a;
+    color: white;
+    font-size: 22px;
+    line-height: 1.6;
+}
+
+/* ===== 3. 인물 소개 ===== */
+.profile {
+    position: relative;
+    height: 900px;
+}
+
+.name-en {
+    position: absolute;
+    top: 30px;
+    left: 20px;
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 84px;
+    color: #12a05a;
+}
+
+.sketch {
+    position: absolute;
+    top: 130px;
+    left: 500px;
+    width: 340px;
+}
+
+.person {
+    position: absolute;
+    top: 180px;
+    left: 0;
+    width: 700px;
+}
+
+.profile-text {
+    position: absolute;
+    top: 60px;
+    left: 860px;
+    width: 540px;
+}
+
+.profile-text h3 {
+    font-size: 52px;
+    margin-bottom: 10px;
+}
+
+.years {
+    font-size: 46px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.green {
+    color: #12a05a;
+}
+
+.red {
+    color: #e60012;
+}
+
+.profile-text p {
+    font-size: 24px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.profile-text .years {
+    font-size: 46px;
+    line-height: 1.2;
+}
+
+/* ===== 4, 5. 변천사 (병 / 캔) ===== */
+.history {
+    position: relative;
+    overflow: hidden;
+    height: 800px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.bottles {
+    background-image: url("img6.png");
+    background-size: 105% auto;
+    animation: splash-bottles 6s ease-in-out infinite alternate;
+}
+
+.cans {
+    background-image: url("img7.png");
+    background-size: 100% auto;
+    animation: splash-cans 6s ease-in-out infinite alternate;
+}
+
+/* 콜라가 튀는 배경 이펙트: 배경이 천천히 커졌다 작아졌다 반복 */
+@keyframes splash-bottles {
+    from { background-size: 105% auto; }
+    to   { background-size: 118% auto; }
+}
+
+@keyframes splash-cans {
+    from { background-size: 100% auto; }
+    to   { background-size: 112% auto; }
+}
+
+/* 병/캔 사진에 마우스를 올리면 살짝 위로 떠오르는 이펙트 */
+.history img {
+    transition: transform 0.4s;
+}
+
+.history img:hover {
+    transform: translateY(-15px);
+}
+
+.history img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1440px;
+}
+
+.bottles img {
+    top: -110px;                /* 병 사진을 위로 올림 */
+}
+
+.cans img {
+    top: 50px;
+}
+
+/* 연도 글씨: 각 병/캔의 가운데에 오도록 left 값(%)으로 위치를 맞춤 */
+.years-list {
+    list-style: none;
+}
+
+.years-list li {
+    position: absolute;
+    transform: translateX(-50%);   /* 글씨 가운데를 기준으로 정렬 */
+    font-size: 30px;
+    font-weight: bold;
+    color: #444;
+    text-shadow: 0 0 6px white;
+}
+
+/* 병 연도 (6개) */
+.bottles .years-list li {
+    top: 725px;
+}
+.bottles li:nth-child(1) { left: 11.2%; }
+.bottles li:nth-child(2) { left: 27%; }
+.bottles li:nth-child(3) { left: 42.3%; }
+.bottles li:nth-child(4) { left: 57.7%; }
+.bottles li:nth-child(5) { left: 73%; }
+.bottles li:nth-child(6) { left: 87.7%; }
+
+/* 캔 연도 (7개) */
+.cans .years-list li {
+    top: 680px;
+}
+.cans li:nth-child(1) { left: 9.2%; }
+.cans li:nth-child(2) { left: 23.1%; }
+.cans li:nth-child(3) { left: 36.6%; }
+.cans li:nth-child(4) { left: 49.9%; }
+.cans li:nth-child(5) { left: 63.3%; }
+.cans li:nth-child(6) { left: 76.9%; }
+.cans li:nth-child(7) { left: 90.7%; }
+
+/* ===== 콜라 탄산 거품 이펙트 (톡톡 터지는 느낌) ===== */
+.bubbles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;       /* 거품이 마우스 동작을 방해하지 않게 */
+}
+
+.bubbles span {
+    position: absolute;
+    bottom: -40px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.35);
+    opacity: 0;
+    animation: pop 4s ease-in infinite;
+}
+
+/* 아래에서 올라오다가 커지면서 '톡' 터져 사라짐 */
+@keyframes pop {
+    0%   { transform: translateY(0) scale(0.5); opacity: 0; }
+    15%  { opacity: 1; }
+    85%  { transform: translateY(-650px) scale(1); opacity: 1; }
+    100% { transform: translateY(-690px) scale(1.8); opacity: 0; }
+}
+
+/* 거품마다 위치, 크기, 시작 시간, 속도를 다르게 */
+.bubbles span:nth-child(1)  { left: 5%;  width: 14px; height: 14px; animation-delay: 0s;   animation-duration: 3.5s; }
+.bubbles span:nth-child(2)  { left: 13%; width: 26px; height: 26px; animation-delay: 1.2s; animation-duration: 4.5s; }
+.bubbles span:nth-child(3)  { left: 22%; width: 18px; height: 18px; animation-delay: 2.4s; animation-duration: 3.8s; }
+.bubbles span:nth-child(4)  { left: 31%; width: 30px; height: 30px; animation-delay: 0.6s; animation-duration: 5s; }
+.bubbles span:nth-child(5)  { left: 40%; width: 16px; height: 16px; animation-delay: 1.8s; animation-duration: 3.6s; }
+.bubbles span:nth-child(6)  { left: 49%; width: 24px; height: 24px; animation-delay: 3s;   animation-duration: 4.2s; }
+.bubbles span:nth-child(7)  { left: 58%; width: 12px; height: 12px; animation-delay: 0.3s; animation-duration: 3.2s; }
+.bubbles span:nth-child(8)  { left: 66%; width: 28px; height: 28px; animation-delay: 2.1s; animation-duration: 4.8s; }
+.bubbles span:nth-child(9)  { left: 74%; width: 20px; height: 20px; animation-delay: 1s;   animation-duration: 3.9s; }
+.bubbles span:nth-child(10) { left: 82%; width: 15px; height: 15px; animation-delay: 2.7s; animation-duration: 3.4s; }
+.bubbles span:nth-child(11) { left: 90%; width: 26px; height: 26px; animation-delay: 0.9s; animation-duration: 4.6s; }
+.bubbles span:nth-child(12) { left: 96%; width: 18px; height: 18px; animation-delay: 3.4s; animation-duration: 4s; }

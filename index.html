@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Alexander Samuelson</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. 상단 헤더 -->
+    <header>
+        <h1>Alexander<br>Samuelson</h1>
+        <p>Alexander Samuelson &nbsp;|&nbsp; Design &nbsp;|&nbsp; Design</p>
+    </header>
+
+    <!-- 2. 인물 사진 + 명언 -->
+    <section class="intro">
+        <img src="img1.png" alt="알렉산더 사무엘슨 초상">
+        <p class="quote">
+            You can tell even by<br>
+            touching it in the dark,<br>
+            Even if it is shattered and<br>
+            scattered on the floor<br>
+            Please make a bottle that<br>
+            can be recognized as a<br>
+            Coca-Cola bottle at a glance
+        </p>
+        <div class="green-box">
+            어둠 속에서 만져보아도 알 수 있고,<br>
+            산산조각이 나 바닥에 흩어져 있어도<br>
+            한눈에 코카콜라 병임을 알아볼 수 있는 병을 만들어 달라
+        </div>
+    </section>
+
+    <!-- 3. 인물 소개 -->
+    <section class="profile">
+        <h2 class="name-en">Alexander Samuelson</h2>
+        <img class="sketch" src="img3.png" alt="콘투어 병 스케치">
+        <img class="person" src="img2.png" alt="모자를 만지는 사무엘슨">
+
+        <div class="profile-text">
+            <h3>알렉산더 사무엘슨</h3>
+            <p class="years"><span class="green">1862</span>~<span class="red">1934</span></p>
+            <p>
+                스웨덴 출신의 유리 기술자이자 병 디자이너인 알렉산더 사무엘슨은
+                코카콜라의 상징적인 컨투어 병 디자인 개발에 참여한 인물이다.
+                1915년, 그는 루트 유리회사 팀을 이끌며 코코아 꼬투리에서
+                영감을 받은 독창적인 병 디자인을 개발했다.
+                이 디자인은 브랜드의 차별성을 높였으며,
+                오늘날까지 코카콜라를 대표하는 시각적 상징으로 남아 있다.
+            </p>
+            <p>
+                "어둠 속에서 만져보아도 알 수 있고, 산산조각이 나 바닥에 흩어져 있어도
+                한눈에 코카콜라 병임을 알아볼 수 있는 병을 만들어 달라"
+                라는 대사가 있습니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- 4. 병 디자인의 변화 -->
+    <section class="history bottles">
+        <img src="img4.png" alt="코카콜라 병의 변천사">
+        <div class="bubbles">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <ul class="years-list">
+            <li>1894</li>
+            <li>1915</li>
+            <li>1916</li>
+            <li>1950</li>
+            <li>1993</li>
+            <li>TODAY</li>
+        </ul>
+    </section>
+
+    <!-- 5. 캔 디자인의 변화 -->
+    <section class="history cans">
+        <img src="img5.png" alt="코카콜라 캔의 변천사">
+        <div class="bubbles">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <ul class="years-list">
+            <li>1960</li>
+            <li>1963</li>
+            <li>1966</li>
+            <li>1970</li>
+            <li>1985</li>
+            <li>1997</li>
+            <li>TODAY</li>
+        </ul>
+    </section>
+
+    <script>
+        // 모자 쓴 인물 사진이 화면에 보일 때마다 아래에서 위로 올라오게 함
+        var photo = document.querySelector(".intro img");
+
+        var observer = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                photo.classList.add("slide");      // 화면에 보이면 올라옴
+            } else {
+                photo.classList.remove("slide");   // 화면에서 사라지면 다시 아래로 (다음에 또 올라오게)
+            }
+        }, { threshold: 0.3 });
+
+        observer.observe(document.querySelector(".intro"));
+    </script>
+
+</body>
+</html>
